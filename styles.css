@@ -642,7 +642,9 @@ body {
   }
 
   .nav-menu {
-    display: none !important;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
   }
 
   .navbar {

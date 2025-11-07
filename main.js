@@ -254,3 +254,23 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     }
   });
 });
+
+// eliminar el .nav-menu cuando se ejecuta en pantallas pequeñas
+window.addEventListener("resize", () => {
+  const navMenu = document.querySelector(".nav-menu");
+  if (window.innerWidth < 768) {
+    navMenu.style.display = "none";
+  } else {
+    navMenu.style.display = "flex";
+  }
+});
+
+// Inicializar el estado correcto del menú al cargar
+window.addEventListener("load", () => {
+  const navMenu = document.querySelector(".nav-menu");
+  if (window.innerWidth < 768) {
+    navMenu.style.display = "none";
+  } else {
+    navMenu.style.display = "flex";
+  }
+});
