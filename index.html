@@ -1,346 +1,448 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Descubre Nariño - Tu Guía Turística Interactiva</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TurisNariño - Tu Guía Turística Interactiva</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="./main.js"></script>
+  </head>
+  <body>
     <!-- Header -->
     <header class="header">
-        <nav class="navbar">
-            <div class="logo">
-                <h1>Descubre Nariño</h1>
-                <p class="tagline">Explora la diversidad del sur colombiano</p>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#mapa">Mapa Interactivo</a></li>
-                <li><a href="#municipios">Municipios</a></li>
-                <li><a href="#experiencias">Experiencias</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
-        </nav>
+      <nav class="navbar">
+        <div class="logo">
+          <h1>TurisNariño</h1>
+          <p class="tagline">Explora la diversidad del sur colombiano</p>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#mapa">Mapa Interactivo</a></li>
+          <li><a href="#municipios">Municipios</a></li>
+          <li><a href="#experiencias">Experiencias</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
     </header>
 
     <!-- Hero Section -->
     <section id="inicio" class="hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <h2 class="hero-title">Bienvenido a Nariño</h2>
-            <p class="hero-subtitle">Descubre paisajes únicos, cultura ancestral y experiencias inolvidables</p>
-            <button class="cta-button" onclick="document.getElementById('mapa').scrollIntoView({behavior: 'smooth'})">
-                Explorar Mapa
-            </button>
-        </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h2 class="hero-title">Bienvenido a Nariño</h2>
+        <p class="hero-subtitle">
+          Descubre paisajes únicos, cultura ancestral y experiencias
+          inolvidables
+        </p>
+        <button
+          class="cta-button"
+          onclick="document.getElementById('mapa').scrollIntoView({behavior: 'smooth'})"
+        >
+          Explorar Mapa
+        </button>
+      </div>
     </section>
 
     <!-- Features Section -->
     <section class="features">
-        <div class="container">
-            <h2 class="section-title">¿Qué puedes descubrir?</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">🗺️</div>
-                    <h3>Mapa Interactivo</h3>
-                    <p>Navega por cada municipio de forma visual y descubre sus tesoros ocultos</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🏨</div>
-                    <h3>Alojamiento</h3>
-                    <p>Encuentra hoteles, hostales y lugares únicos para hospedarte</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🍽️</div>
-                    <h3>Gastronomía</h3>
-                    <p>Saborea la cocina tradicional nariñense en los mejores restaurantes</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎭</div>
-                    <h3>Cultura</h3>
-                    <p>Conoce festividades, artesanías y tradiciones ancestrales</p>
-                </div>
-            </div>
+      <div class="container">
+        <h2 class="section-title">¿Qué puedes descubrir?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🗺️</div>
+            <h3>Mapa Interactivo</h3>
+            <p>
+              Navega por cada municipio de forma visual y descubre sus tesoros
+              ocultos
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🏨</div>
+            <h3>Alojamiento</h3>
+            <p>Encuentra hoteles, hostales y lugares únicos para hospedarte</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🍽️</div>
+            <h3>Gastronomía</h3>
+            <p>
+              Saborea la cocina tradicional nariñense en los mejores
+              restaurantes
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎭</div>
+            <h3>Cultura</h3>
+            <p>Conoce festividades, artesanías y tradiciones ancestrales</p>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Interactive Map Section -->
     <section id="mapa" class="map-section">
-        <div class="container">
-            <h2 class="section-title">Mapa Interactivo de Nariño</h2>
-            <p class="section-subtitle">Haz clic en cualquier municipio para explorar sus atractivos turísticos</p>
-            
-            <div class="map-container">
-                <div class="map-placeholder">
-                    <svg viewBox="0 0 800 600" class="map-svg">
-                        <!-- Mapa simplificado de Nariño con municipios principales -->
-                        <g class="municipio" data-municipio="pasto">
-                            <circle cx="400" cy="300" r="40" class="municipio-shape"/>
-                            <text x="400" y="305" class="municipio-label">Pasto</text>
-                        </g>
-                        <g class="municipio" data-municipio="ipiales">
-                            <circle cx="350" cy="450" r="30" class="municipio-shape"/>
-                            <text x="350" y="455" class="municipio-label">Ipiales</text>
-                        </g>
-                        <g class="municipio" data-municipio="tumaco">
-                            <circle cx="150" cy="400" r="35" class="municipio-shape"/>
-                            <text x="150" y="405" class="municipio-label">Tumaco</text>
-                        </g>
-                        <g class="municipio" data-municipio="tuquerres">
-                            <circle cx="450" cy="250" r="25" class="municipio-shape"/>
-                            <text x="450" y="255" class="municipio-label">Túquerres</text>
-                        </g>
-                        <g class="municipio" data-municipio="la-union">
-                            <circle cx="300" cy="200" r="25" class="municipio-shape"/>
-                            <text x="300" y="205" class="municipio-label">La Unión</text>
-                        </g>
-                        <g class="municipio" data-municipio="barbacoas">
-                            <circle cx="200" cy="500" r="25" class="municipio-shape"/>
-                            <text x="200" y="505" class="municipio-label">Barbacoas</text>
-                        </g>
-                    </svg>
-                </div>
-                
-                <div class="map-info" id="mapInfo">
-                    <h3>Selecciona un municipio</h3>
-                    <p>Haz clic en cualquier punto del mapa para conocer más sobre ese destino</p>
-                </div>
-            </div>
+      <div class="container">
+        <h2 class="section-title">Mapa Interactivo de Nariño</h2>
+        <p class="section-subtitle">
+          Haz clic en cualquier municipio para explorar sus atractivos
+          turísticos
+        </p>
+
+        <div class="map-container">
+          <div class="map-placeholder">
+            <svg viewBox="0 0 800 600" class="map-svg">
+              <!-- Mapa simplificado de Nariño con municipios principales -->
+              <g class="municipio" data-municipio="tumaco">
+                <image
+                  href="./images/1.png"
+                  x="124"
+                  y="150"
+                  width="160"
+                  height="250"
+                  class="municipio-shape"
+                />
+                <text x="215" y="330" class="municipio-label">Tumaco</text>
+              </g>
+              <g class="municipio" data-municipio="pasto">
+                <image
+                  href="./images/10.png"
+                  x="428"
+                  y="330"
+                  width="100"
+                  height="150"
+                  class="municipio-shape"
+                />
+                <text x="490" y="440" class="municipio-label">Pasto</text>
+              </g>
+              <g class="municipio" data-municipio="ipiales">
+                <image
+                  href="./images/13.png"
+                  x="281"
+                  y="422"
+                  width="250"
+                  height="160"
+                  class="municipio-shape"
+                />
+                <text x="440" y="485" class="municipio-label">Ipiales</text>
+              </g>
+              <g class="municipio" data-municipio="tuquerres">
+                <image
+                  href="./images/12.png"
+                  x="377"
+                  y="379"
+                  width="70"
+                  height="70"
+                  class="municipio-shape"
+                />
+                <text x="405" y="425" class="municipio-label">Túquerres</text>
+              </g>
+              <g class="municipio" data-municipio="la-union">
+                <image
+                  href="./images/8.png"
+                  x="465"
+                  y="297"
+                  width="70"
+                  height="110"
+                  class="municipio-shape"
+                />
+                <text x="495" y="360" class="municipio-label">La Unión</text>
+              </g>
+              <g class="municipio" data-municipio="barbacoas">
+                <image
+                  href="./images/2.png"
+                  x="220"
+                  y="188"
+                  width="180"
+                  height="230"
+                  class="municipio-shape"
+                />
+                <text x="320" y="330" class="municipio-label">Barbacoas</text>
+              </g>
+              <g class="municipio" data-municipio="el-charco">
+                <image
+                  href="./images/3.png"
+                  x="214"
+                  y="98"
+                  width="260"
+                  height="170"
+                  class="municipio-shape"
+                />
+                <text x="314" y="185" class="municipio-label">El Charco</text>
+              </g>
+              <g class="municipio" data-municipio="taminango">
+                <image
+                  href="./images/4.png"
+                  x="382"
+                  y="212"
+                  width="110"
+                  height="130"
+                  class="municipio-shape"
+                />
+                <text x="430" y="290" class="municipio-label">Taminango</text>
+              </g>
+              <g class="municipio" data-municipio="el-tambo">
+                <image
+                  href="./images/5.png"
+                  x="335"
+                  y="262"
+                  width="138"
+                  height="115"
+                  class="municipio-shape"
+                />
+                <text x="410" y="330" class="municipio-label">El Tambo</text>
+              </g>
+              <g class="municipio" data-municipio="el-tablon">
+                <image
+                  href="./images/6.png"
+                  x="505"
+                  y="290"
+                  width="65"
+                  height="100"
+                  class="municipio-shape"
+                />
+                <text x="540" y="340" class="municipio-label">El Tablón</text>
+              </g>
+              <g class="municipio" data-municipio="Samaniego">
+                <image
+                  href="./images/7.png"
+                  x="349"
+                  y="318"
+                  width="75"
+                  height="100"
+                  class="municipio-shape"
+                />
+                <text x="390" y="370" class="municipio-label">Samaniego</text>
+              </g>
+              <g class="municipio" data-municipio="Ricaurte">
+                <image
+                  href="./images/9.png"
+                  x="272"
+                  y="334"
+                  width="119"
+                  height="119"
+                  class="municipio-shape"
+                />
+                <text x="340" y="410" class="municipio-label">Ricaurte</text>
+              </g>
+              <g class="municipio" data-municipio="sandona">
+                <image
+                  href="./images/11.png"
+                  x="395"
+                  y="335"
+                  width="80"
+                  height="80"
+                  class="municipio-shape"
+                />
+                <text x="430" y="390" class="municipio-label">Sandona</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="map-info" id="mapInfo">
+            <h3>Selecciona un municipio</h3>
+            <p>
+              Haz clic en cualquier punto del mapa para conocer más sobre ese
+              destino
+            </p>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Municipios Destacados -->
     <section id="municipios" class="municipios-section">
-        <div class="container">
-            <h2 class="section-title">Municipios Destacados</h2>
-            <div class="municipios-grid">
-                <article class="municipio-card">
-                    <div class="municipio-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
-                    <div class="municipio-content">
-                        <h3>Pasto</h3>
-                        <p>Capital del departamento, famosa por el Carnaval de Negros y Blancos</p>
-                        <div class="municipio-stats">
-                            <span>🏛️ 15 Atractivos</span>
-                            <span>🏨 45 Hoteles</span>
-                            <span>🍽️ 120+ Restaurantes</span>
-                        </div>
-                        <button class="btn-explorar">Explorar</button>
-                    </div>
-                </article>
-
-                <article class="municipio-card">
-                    <div class="municipio-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
-                    <div class="municipio-content">
-                        <h3>Ipiales</h3>
-                        <p>Hogar del majestuoso Santuario de Las Lajas, maravilla arquitectónica</p>
-                        <div class="municipio-stats">
-                            <span>🏛️ 8 Atractivos</span>
-                            <span>🏨 25 Hoteles</span>
-                            <span>🍽️ 50+ Restaurantes</span>
-                        </div>
-                        <button class="btn-explorar">Explorar</button>
-                    </div>
-                </article>
-
-                <article class="municipio-card">
-                    <div class="municipio-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
-                    <div class="municipio-content">
-                        <h3>Tumaco</h3>
-                        <p>Perla del Pacífico, playas paradisíacas y cultura afrodescendiente</p>
-                        <div class="municipio-stats">
-                            <span>🏛️ 12 Atractivos</span>
-                            <span>🏨 18 Hoteles</span>
-                            <span>🍽️ 40+ Restaurantes</span>
-                        </div>
-                        <button class="btn-explorar">Explorar</button>
-                    </div>
-                </article>
-
-                <article class="municipio-card">
-                    <div class="municipio-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
-                    <div class="municipio-content">
-                        <h3>Túquerres</h3>
-                        <p>Volcán Azufral y Laguna Verde, naturaleza en estado puro</p>
-                        <div class="municipio-stats">
-                            <span>🏛️ 6 Atractivos</span>
-                            <span>🏨 10 Hoteles</span>
-                            <span>🍽️ 25+ Restaurantes</span>
-                        </div>
-                        <button class="btn-explorar">Explorar</button>
-                    </div>
-                </article>
+      <div class="container">
+        <h2 class="section-title">Municipios Destacados</h2>
+        <div class="municipios-grid">
+          <article class="municipio-card">
+            <div
+              class="municipio-image"
+              style="
+                display: flex;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                justify-content: center;
+              "
+            >
+              <img style="width: 300px" src="./images/Pasto.jpg" alt="" />
             </div>
+            <div class="municipio-content">
+              <h3>Pasto</h3>
+              <p>
+                Capital del departamento, famosa por el Carnaval de Negros y
+                Blancos
+              </p>
+              <div class="municipio-stats">
+                <span>🏛️ 15 Atractivos</span>
+                <span>🏨 45 Hoteles</span>
+                <span>🍽️ 120+ Restaurantes</span>
+              </div>
+              <button class="btn-explorar">Explorar</button>
+            </div>
+          </article>
+
+          <article class="municipio-card">
+            <div
+              class="municipio-image"
+              style="
+                display: flex;
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                justify-content: center;
+              "
+            >
+              <img src="./images/Ipiales.webp" alt="" />
+            </div>
+            <div class="municipio-content">
+              <h3>Ipiales</h3>
+              <p>
+                Hogar del majestuoso Santuario de Las Lajas, maravilla
+                arquitectónica
+              </p>
+              <div class="municipio-stats">
+                <span>🏛️ 8 Atractivos</span>
+                <span>🏨 25 Hoteles</span>
+                <span>🍽️ 50+ Restaurantes</span>
+              </div>
+              <button class="btn-explorar">Explorar</button>
+            </div>
+          </article>
+
+          <article class="municipio-card">
+            <div
+              class="municipio-image"
+              style="
+                display: flex;
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+                justify-content: center;
+              "
+            >
+              <img src="./images/Tumaco.jpg" alt="" />
+            </div>
+            <div class="municipio-content">
+              <h3>Tumaco</h3>
+              <p>
+                Perla del Pacífico, playas paradisíacas y cultura
+                afrodescendiente
+              </p>
+              <div class="municipio-stats">
+                <span>🏛️ 12 Atractivos</span>
+                <span>🏨 18 Hoteles</span>
+                <span>🍽️ 40+ Restaurantes</span>
+              </div>
+              <button class="btn-explorar">Explorar</button>
+            </div>
+          </article>
+
+          <article class="municipio-card">
+            <div
+              class="municipio-image"
+              style="
+                display: flex;
+                background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+                justify-content: center;
+              "
+            >
+              <img src="./images/Tuquerres.jpg" alt="" />
+            </div>
+            <div class="municipio-content">
+              <h3>Túquerres</h3>
+              <p>Volcán Azufral y Laguna Verde, naturaleza en estado puro</p>
+              <div class="municipio-stats">
+                <span>🏛️ 6 Atractivos</span>
+                <span>🏨 10 Hoteles</span>
+                <span>🍽️ 25+ Restaurantes</span>
+              </div>
+              <button class="btn-explorar">Explorar</button>
+            </div>
+          </article>
         </div>
+      </div>
     </section>
 
     <!-- Experiencias Section -->
     <section id="experiencias" class="experiencias-section">
-        <div class="container">
-            <h2 class="section-title">Experiencias Únicas</h2>
-            <div class="experiencias-grid">
-                <div class="experiencia-card">
-                    <div class="experiencia-icon">🎨</div>
-                    <h4>Artesanías Barniz de Pasto</h4>
-                    <p>Conoce el arte milenario del barniz de Pasto y lleva contigo una pieza única</p>
-                </div>
-                <div class="experiencia-card">
-                    <div class="experiencia-icon">🌋</div>
-                    <h4>Ruta de Volcanes</h4>
-                    <p>Explora los majestuosos volcanes Galeras, Azufral y Cumbal</p>
-                </div>
-                <div class="experiencia-card">
-                    <div class="experiencia-icon">🏖️</div>
-                    <h4>Playas del Pacífico</h4>
-                    <p>Relájate en las playas vírgenes de Tumaco y Bocagrande</p>
-                </div>
-                <div class="experiencia-card">
-                    <div class="experiencia-icon">🎭</div>
-                    <h4>Carnaval de Negros y Blancos</h4>
-                    <p>Vive la fiesta más importante del sur de Colombia, patrimonio de la humanidad</p>
-                </div>
-            </div>
+      <div class="container">
+        <h2 class="section-title">Experiencias Únicas</h2>
+        <div class="experiencias-grid">
+          <div class="experiencia-card">
+            <div class="experiencia-icon">🎨</div>
+            <h4>Artesanías Barniz de Pasto</h4>
+            <p>
+              Conoce el arte milenario del barniz de Pasto y lleva contigo una
+              pieza única
+            </p>
+          </div>
+          <div class="experiencia-card">
+            <div class="experiencia-icon">🌋</div>
+            <h4>Ruta de Volcanes</h4>
+            <p>Explora los majestuosos volcanes Galeras, Azufral y Cumbal</p>
+          </div>
+          <div class="experiencia-card">
+            <div class="experiencia-icon">🏖️</div>
+            <h4>Playas del Pacífico</h4>
+            <p>Relájate en las playas vírgenes de Tumaco y Bocagrande</p>
+          </div>
+          <div class="experiencia-card">
+            <div class="experiencia-icon">🎭</div>
+            <h4>Carnaval de Negros y Blancos</h4>
+            <p>
+              Vive la fiesta más importante del sur de Colombia, patrimonio de
+              la humanidad
+            </p>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- CTA Section -->
     <section class="cta-section">
-        <div class="container">
-            <h2>¿Listo para tu próxima aventura?</h2>
-            <p>Nariño te espera con sus paisajes, cultura y hospitalidad sin igual</p>
-            <button class="cta-button-secondary">Planifica tu viaje</button>
-        </div>
+      <div class="container">
+        <h2>¿Listo para tu próxima aventura?</h2>
+        <p>
+          Nariño te espera con sus paisajes, cultura y hospitalidad sin igual
+        </p>
+        <button class="cta-button-secondary">Planifica tu viaje</button>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer id="contacto" class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>Descubre Nariño</h4>
-                    <p>Tu guía turística interactiva para explorar el departamento más diverso de Colombia</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Enlaces Rápidos</h4>
-                    <ul>
-                        <li><a href="#inicio">Inicio</a></li>
-                        <li><a href="#mapa">Mapa Interactivo</a></li>
-                        <li><a href="#municipios">Municipios</a></li>
-                        <li><a href="#experiencias">Experiencias</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Contacto</h4>
-                    <p>Email: info@descubrenarino.com</p>
-                    <p>Tel: +57 (2) 123 4567</p>
-                    <p>Pasto, Nariño - Colombia</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Síguenos</h4>
-                    <div class="social-links">
-                        <a href="#" class="social-icon">📘</a>
-                        <a href="#" class="social-icon">📷</a>
-                        <a href="#" class="social-icon">🐦</a>
-                        <a href="#" class="social-icon">▶️</a>
-                    </div>
-                </div>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>TurisNariño</h4>
+            <p>
+              Tu guía turística interactiva para explorar el departamento más
+              diverso de Colombia
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Enlaces Rápidos</h4>
+            <ul>
+              <li><a href="#inicio">Inicio</a></li>
+              <li><a href="#mapa">Mapa Interactivo</a></li>
+              <li><a href="#municipios">Municipios</a></li>
+              <li><a href="#experiencias">Experiencias</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contacto</h4>
+            <p>Email: info@descubrenarino.com</p>
+            <p>Tel: +57 (2) 123 4567</p>
+            <p>Pasto, Nariño - Colombia</p>
+          </div>
+          <div class="footer-col">
+            <h4>Síguenos</h4>
+            <div class="social-links">
+              <a href="#" class="social-icon">📘</a>
+              <a href="#" class="social-icon">📷</a>
+              <a href="#" class="social-icon">🐦</a>
+              <a href="#" class="social-icon">▶️</a>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Descubre Nariño. Todos los derechos reservados.</p>
-            </div>
+          </div>
         </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 TurisNariño. Todos los derechos reservados.</p>
+        </div>
+      </div>
     </footer>
-
-    <script>
-        // Funcionalidad del mapa interactivo
-        document.querySelectorAll('.municipio').forEach(municipio => {
-            municipio.addEventListener('click', function() {
-                const nombre = this.dataset.municipio;
-                mostrarInfoMunicipio(nombre);
-                
-                // Remover clase activa de todos
-                document.querySelectorAll('.municipio').forEach(m => m.classList.remove('active'));
-                // Agregar clase activa al clickeado
-                this.classList.add('active');
-            });
-        });
-
-        function mostrarInfoMunicipio(municipio) {
-            const info = {
-                'pasto': {
-                    nombre: 'San Juan de Pasto',
-                    descripcion: 'Capital del departamento, conocida por su Carnaval de Negros y Blancos, Patrimonio de la Humanidad.',
-                    atractivos: ['Carnaval de Negros y Blancos', 'Laguna de La Cocha', 'Centro Histórico', 'Volcán Galeras'],
-                    hoteles: 45,
-                    restaurantes: 120
-                },
-                'ipiales': {
-                    nombre: 'Ipiales',
-                    descripcion: 'Ciudad fronteriza famosa por el Santuario de Las Lajas, una de las iglesias más hermosas del mundo.',
-                    atractivos: ['Santuario de Las Lajas', 'Rumichaca', 'Centro Histórico'],
-                    hoteles: 25,
-                    restaurantes: 50
-                },
-                'tumaco': {
-                    nombre: 'Tumaco',
-                    descripcion: 'Perla del Pacífico, paraíso de playas, cultura afrodescendiente y exquisita gastronomía.',
-                    atractivos: ['Playas de Tumaco', 'Bocagrande', 'Isla del Morro', 'Gastronomía del Pacífico'],
-                    hoteles: 18,
-                    restaurantes: 40
-                },
-                'tuquerres': {
-                    nombre: 'Túquerres',
-                    descripcion: 'Tierra del Volcán Azufral y su impresionante Laguna Verde.',
-                    atractivos: ['Volcán Azufral', 'Laguna Verde', 'Aguas termales'],
-                    hoteles: 10,
-                    restaurantes: 25
-                },
-                'la-union': {
-                    nombre: 'La Unión',
-                    descripcion: 'Municipio cafetero con hermosos paisajes y tradición agrícola.',
-                    atractivos: ['Rutas cafeteras', 'Miradores naturales', 'Artesanías'],
-                    hoteles: 8,
-                    restaurantes: 15
-                },
-                'barbacoas': {
-                    nombre: 'Barbacoas',
-                    descripcion: 'Ciudad histórica en la zona del Pacífico, con rica tradición minera y cultural.',
-                    atractivos: ['Centro Histórico', 'Minas de oro', 'Arquitectura colonial'],
-                    hoteles: 5,
-                    restaurantes: 12
-                }
-            };
-
-            const datos = info[municipio];
-            const mapInfo = document.getElementById('mapInfo');
-            
-            if (datos) {
-                mapInfo.innerHTML = `
-                    <h3>${datos.nombre}</h3>
-                    <p>${datos.descripcion}</p>
-                    <h4>Atractivos principales:</h4>
-                    <ul>
-                        ${datos.atractivos.map(a => `<li>${a}</li>`).join('')}
-                    </ul>
-                    <div class="info-stats">
-                        <span>🏨 ${datos.hoteles} Hoteles</span>
-                        <span>🍽️ ${datos.restaurantes}+ Restaurantes</span>
-                    </div>
-                    <button class="btn-explorar">Ver más detalles</button>
-                `;
-            }
-        }
-
-        // Smooth scroll para navegación
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-    </script>
-</body>
+  </body>
 </html>
