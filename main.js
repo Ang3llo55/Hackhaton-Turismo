@@ -59,6 +59,33 @@ document.querySelectorAll(".municipio").forEach((municipio) => {
       .forEach((m) => m.classList.remove("active"));
     // Agregar clase activa al clickeado
     this.classList.add("active");
+
+    // Añadir un listener global (una sola vez) que restaure el mapa si se hace clic fuera de un municipio
+    if (!mapContainer.dataset.outsideListenerAdded) {
+      const restoreMap = () => {
+        // Restaurar transform del contenedor
+        mapContainer.style.transition = "transform 0.5s ease";
+        mapContainer.style.transform = "";
+
+        // Restaurar cada municipio
+        document.querySelectorAll(".municipio").forEach((m) => {
+          m.style.transition = "transform 0.2s ease";
+          m.style.transform = "scale(1)";
+          m.classList.remove("active");
+        });
+      };
+
+      const onDocClick = (e) => {
+        // Si el click es sobre un municipio, no restaurar
+        if (e.target.closest(".municipio")) return;
+        // Si el click está dentro del SVG pero no en un municipio, también restaurar
+        // (la condición anterior ya permite eso)
+        restoreMap();
+      };
+
+      document.addEventListener("click", onDocClick);
+      mapContainer.dataset.outsideListenerAdded = "true";
+    }
   });
 
   municipio.addEventListener("mouseenter", () => {
